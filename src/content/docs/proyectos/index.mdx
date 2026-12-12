@@ -16,10 +16,13 @@ correspondiente y se mantienen al día junto al código.
 |---|---|---|
 | [FunshiEngineCore](/docs/proyectos/funshiengine-core/) | Núcleo | El contrato de render del motor, sin API gráfica |
 | [FunshiEngineGL](/docs/proyectos/funshiengine-opengl/) | Motor | Editor y motor resueltos sobre OpenGL 3.3 Core |
-| [FunshiEngineVK](/docs/proyectos/funshiengine-vulkan/) | Backend | El mismo motor, resuelto sobre Vulkan |
+| [FunshiEngineVK](/docs/proyectos/funshiengine-vulkan/) | Motor | El mismo motor, resuelto sobre Vulkan |
 | [FunshiEngineCLI](/docs/proyectos/funshiengine-cli/) | Herramienta | El motor desde la terminal: JSON en stdin, JSON en stdout |
 | [FunshiEngineAI](/docs/proyectos/funshiengine-ai/) | Asistente | Asistente de escritorio con RAG, herramientas y MCP |
 | [Silvy](/docs/proyectos/silvy/) | Agente | El cerebro del agente de IA de código del motor |
+| [FunshiEngineAssets](/docs/proyectos/funshiengine-assets/) | Biblioteca | Generación e inspección de assets, sin depender del motor |
+| [FunshiEngineSceneSerialization](/docs/proyectos/funshiengine-sceneserialization/) | Biblioteca | El formato de escena del motor, en una biblioteca sin runtime |
+| [FunshiEngineMCP](/docs/proyectos/funshiengine-mcp/) | Servidor | Los proyectos del motor al alcance de cualquier asistente MCP |
 
 ## Por dónde empezar
 
@@ -30,3 +33,8 @@ correspondiente y se mantienen al día junto al código.
   [catálogo de comandos](/docs/proyectos/funshiengine-cli/comandos/).
 - **Si quieres que la IA escriba código**, el [asistente](/docs/proyectos/funshiengine-ai/)
   y el [agente](/docs/proyectos/silvy/).
+- **Si quieres conectar tu propio asistente**, el
+  [servidor MCP](/docs/proyectos/funshiengine-mcp/).
+- **Si quieres generar assets o leer escenas desde otro programa**, las
+  bibliotecas de [assets](/docs/proyectos/funshiengine-assets/) y de
+  [escenas](/docs/proyectos/funshiengine-sceneserialization/).

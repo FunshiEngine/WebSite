@@ -2,8 +2,9 @@
 /**
  * Diagrama de la arquitectura de la organizacion.
  *
- * Tres capas: los frentes de uso (editores, CLI y agentes), el nucleo que
- * define el contrato de render y los backends que lo implementan. El dibujo
+ * Tres capas: los frentes de uso (editores, CLI, MCP y agentes), el nucleo
+ * que define el contrato de render y los backends que lo implementan. Aparte,
+ * las bibliotecas sin runtime que comparten el motor, la CLI y el MCP. El dibujo
  * se hace con HTML y CSS para que sea legible en cualquier pantalla y para
  * que el texto siga siendo texto (accesible y traducible).
  */
@@ -19,6 +20,7 @@
       <li class="nodo nodo--gl">Editor <strong>OpenGL</strong></li>
       <li class="nodo nodo--vk">Editor <strong>Vulkan</strong></li>
       <li class="nodo nodo--cli">CLI <strong>JSON + TUI</strong></li>
+      <li class="nodo nodo--mcp">Servidor <strong>MCP</strong></li>
       <li class="nodo nodo--ai">Asistente <strong>RAG</strong></li>
       <li class="nodo nodo--silvy">Agente <strong>Silvy</strong></li>
     </ul>
@@ -53,6 +55,17 @@
     <ul class="capa__nodos">
       <li class="nodo nodo--gl">OpenGL 3.3 Core</li>
       <li class="nodo nodo--vk">Vulkan · SPIR-V</li>
+    </ul>
+  </section>
+
+  <section class="capa capa--aparte" aria-labelledby="capa-bibliotecas">
+    <header class="capa__cabecera">
+      <h3 class="capa__titulo" id="capa-bibliotecas">Bibliotecas sin runtime</h3>
+      <p class="capa__nota">Las comparten el motor, la CLI y el MCP</p>
+    </header>
+    <ul class="capa__nodos">
+      <li class="nodo nodo--assets">Assets <strong>generación e inspección</strong></li>
+      <li class="nodo nodo--escenas">Escenas <strong>formato en disco</strong></li>
     </ul>
   </section>
 </div>
@@ -143,8 +156,25 @@
     border-left: 2px solid #e0736f;
   }
 
+  .nodo--mcp {
+    border-left: 2px solid #5fa8c9;
+  }
+
+  .nodo--assets {
+    border-left: 2px solid #d1b45c;
+  }
+
+  .nodo--escenas {
+    border-left: 2px solid #8fbf72;
+  }
+
   .nodo--contrato {
     border-left: 2px solid var(--accent);
+  }
+
+  .capa--aparte {
+    margin-block-start: var(--space-4);
+    border-style: dashed;
   }
 
   .conector {

@@ -6,10 +6,11 @@ orden: 1
 destacado: true
 ---
 
-La organización mantiene seis repositorios, pero el motor tiene una sola
+La organización mantiene varios repositorios, pero el motor tiene una sola
 estructura: un **núcleo sin API gráfica**, un **contrato de render** y un
-conjunto de **backends** que lo implementan. Todo lo demás —la terminal, el
-asistente, el agente— es un frente que consume el núcleo.
+conjunto de **backends** que lo implementan. Alrededor hay dos bibliotecas sin
+runtime —assets y escenas— y varios frentes de uso: la terminal, el servidor
+MCP, el asistente y el agente.
 
 ## La regla que ordena todo
 
@@ -51,7 +52,8 @@ Esta es la consecuencia que habilita el resto de la organización:
 ```text
                 ┌──────────────────────────────────────────┐
                 │ .Frentes de uso                          │
-                │  Editor GL · Editor VK · CLI · AI · Silvy│
+                │  Editor GL · Editor VK · CLI · MCP       │
+                │  AI · Silvy                              │
                 └────────────────────┬─────────────────────┘
                                      │ depende de
                 ┌────────────────────▼─────────────────────┐
@@ -62,10 +64,13 @@ Esta es la consecuencia que habilita el resto de la organización:
                 ┌────────────────────▼─────────────────────┐
                 │  Backends: OpenGL 3.3 · Vulkan           │
                 └──────────────────────────────────────────┘
+
+        Bibliotecas sin runtime, compartidas por el motor, la CLI y el MCP:
+        FunshiEngineAssets · FunshiEngineSceneSerialization
 ```
 
-La CLI, el asistente y el agente pueden trabajar con proyectos, escenas,
-assets y scripts **sin dibujar nada**. Por eso la terminal del motor es una
+La CLI, el servidor MCP, el asistente y el agente pueden trabajar con
+proyectos, escenas, assets y scripts **sin dibujar nada**. Por eso la terminal del motor es una
 herramienta de primera clase y no un apaño.
 
 ## Un contrato, dos consecuencias prácticas
@@ -110,11 +115,23 @@ capas técnicas:
 | `FunshiEngineOpenGL` | El motor resuelto sobre OpenGL | Cambia OpenGL o el pipeline |
 | `FunshiEngineVulkan` | El backend de Vulkan | Cambia Vulkan o la validación |
 | `FunshiEngineCLI` | El frente de línea de comandos | Cambia el protocolo o los comandos |
+| `FunshiEngineMCP` | El servidor MCP para asistentes externos | Cambia el protocolo MCP o las herramientas |
 | `FunshiEngineAI` | El asistente de escritorio | Cambia el RAG o la interfaz |
 | `Silvy` | El agente que habla con el LLM | Cambia el runtime del LLM |
+| `FunshiEngineAssets` | La generación e inspección de assets | Cambia un generador |
+| `FunshiEngineSceneSerialization` | El formato de escena en disco | Cambia el formato de escena |
 
-El núcleo se consume como **submódulo**: las cabeceras con las que compila la
-CLI y la biblioteca que enlaza salen siempre del mismo commit. Enlazarlas desde
+## Una carpeta común
+
+Todas las herramientas comparten la raíz `FUNSHI_HOME`: ahí están la
+carpeta de datos, los modelos, las credenciales y un registro (`registry/`) donde el
+motor, la CLI, el asistente, Assets y el MCP anotan dónde están instalados. Así
+cada herramienta encuentra a las demás sin configurar rutas a mano.
+
+## Mismo commit, mismos layouts
+
+La CLI consume el motor como **submódulo**: las cabeceras con las que compila y
+la biblioteca que enlaza salen siempre del mismo commit. Enlazarlas desde
 builds distintos rompe el proceso, porque los structs que cruzan la frontera
 tienen layouts distintos y corrompen la memoria al liberarse. Es una leccion
 claramente aprendida, y la regla esta escrita en los repositorios para que no

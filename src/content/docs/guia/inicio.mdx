@@ -15,7 +15,7 @@ necesitas instalar y qué comando lanza cada cosa.
 | Herramienta | Para qué | Versión |
 |---|---|---|
 | CMake | Compilar los proyectos de C++ | 3.15 o superior |
-| Compilador C++17 | Motor, CLI, Silvy | GCC, Clang o MSVC |
+| Compilador C++17 | Motor, CLI, MCP, Assets, Silvy | GCC, Clang o MSVC |
 | Git | Submódulos y flujo de trabajo | cualquiera |
 | JDK 21 | El asistente de escritorio (Gradle) | 21 |
 | Node.js 22 | El sitio de la organización | 22.22 o superior |
@@ -31,7 +31,9 @@ export PATH=/mingw64/bin:$PATH
 ## El motor: OpenGL
 
 El editor y el motor resueltos sobre OpenGL 3.3 Core. Es la implementación de
-referencia y el punto de partida habitual.
+referencia y el punto de partida habitual. Para usarlo sin compilar, cada
+[release](https://github.com/FunshiEngine/FunshiEngineOpenGL/releases) trae
+instaladores para Linux y Windows.
 
 ```bash
 cmake -S FunshiEngineGL -B FunshiEngineGL/build \
@@ -76,8 +78,8 @@ arranca entonces sin dibujar.
 
 ## La terminal
 
-La CLI consume el motor como **submódulo**, así que hay que inicializarlo antes
-de compilar:
+La CLI consume el motor (y, a través de él, FunshiEngineAssets) como
+**submódulo**, así que hay que inicializarlo antes de compilar:
 
 ```bash
 git submodule update --init --recursive
@@ -91,8 +93,10 @@ Después, tres formas de usarla:
 FunshiCLI help
 FunshiCLI version
 FunshiCLI --tui                                   # interfaz de terminal
+FunshiCLI --chat                                  # la TUI abierta en el chat con Silvy
 FunshiCLI --request < solicitud.json             # una solicitud por stdin
 FunshiCLI --request-file solicitud.json          # una solicitud de un archivo
+FunshiCLI --serve-jsonl                           # sesión persistente
 ```
 
 ### Un ejemplo completo
@@ -103,11 +107,38 @@ echo '{"command":"project.create","args":{"name":"MiJuego2D","dimension":2}}' \
 ```
 
 ```json
-{"apiVersion":1,"error":null,"ok":true,"result":{"dimension":2,"name":"MiJuego2D","path":"..."}}
+{"apiVersion":2,"error":null,"ok":true,"result":{"dimension":2,"name":"MiJuego2D","path":"..."}}
 ```
 
 El catálogo completo de comandos está en la
 [documentación de la CLI](/docs/proyectos/funshiengine-cli/comandos/).
+
+## El servidor MCP
+
+`FunshiEngineMCP` descarga el motor, Assets y la biblioteca de escenas en
+versiones fijas durante la configuración, así que solo hace falta `git`:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+claude mcp add funshi-engine -- /ruta/a/FunshiMCP
+```
+
+Las demás formas de conectarlo están en
+[su documentación](/docs/proyectos/funshiengine-mcp/).
+
+## Las bibliotecas
+
+[FunshiEngineAssets](/docs/proyectos/funshiengine-assets/) y
+[FunshiEngineSceneSerialization](/docs/proyectos/funshiengine-sceneserialization/)
+se compilan solas con CMake y se prueban con `ctest`; normalmente llegan como
+dependencia del motor, la CLI o el MCP:
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
+ctest --test-dir build --output-on-failure
+```
 
 ## El asistente de escritorio
 

@@ -15,23 +15,25 @@ const proyectos = await obtenerProyectos();
   <PageHeader
     etiqueta="Acerca de"
     titulo="Qué es FunshiEngine"
-    lede="FunshiEngine desarrolla un motor de juegos en tiempo real y las herramientas que lo vuelven manejable: una terminal, un asistente y un agente."
+    lede="FunshiEngine desarrolla un motor de juegos en tiempo real y las herramientas que lo vuelven manejable: una terminal, un servidor MCP, un asistente y un agente."
   />
 
   <div class="contenido container">
     <section class="bloque">
       <h2>Qué hacemos</h2>
       <p>
-        La organización mantiene seis repositorios alrededor de una misma idea: un
+        La organización mantiene sus repositorios alrededor de una misma idea: un
         motor de juegos escrito en C++17 cuyo núcleo no depende de ninguna API
         gráfica. El motor define un <strong>contrato de render</strong> —qué recursos,
         estados y uniformes necesita— y cada backend lo implementa con su dialecto.
       </p>
       <p>
         Alrededor del motor hay un editor completo, una interfaz de línea de comandos
-        que habla JSON, un asistente de escritorio con recuperación aumentada y un
-        agente de código que opera sobre el motor. Todo se apoya en la misma
-        documentación y en las mismas convenciones.
+        que habla JSON, un servidor MCP para conectar asistentes externos, un
+        asistente de escritorio con recuperación aumentada y un agente de código que
+        opera sobre el motor. Dos bibliotecas sin runtime, una de assets y otra del
+        formato de escena, comparten el trabajo entre todos. Todo se apoya en la
+        misma documentación y en las mismas convenciones.
       </p>
     </section>
 
@@ -51,8 +53,8 @@ const proyectos = await obtenerProyectos();
         </li>
         <li>
           <strong>Los frentes dependen del núcleo, no de un backend.</strong> La
-          terminal, el asistente y el agente pueden trabajar con el motor sin
-          dibujar nada.
+          terminal, el servidor MCP, el asistente y el agente pueden trabajar con el
+          motor sin dibujar nada.
         </li>
       </ul>
     </section>
