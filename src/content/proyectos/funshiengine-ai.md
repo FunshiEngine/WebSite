@@ -11,15 +11,16 @@ stack:
   - llama.cpp
   - MCP
 repositorio: https://github.com/FunshiEngine/FunshiEngineAI
+version: 1.1.2
 licencia: Apache-2.0
 color: '#a58ce0'
 orden: 5
 aspectos:
   - "RAG con troceado, recuperación BM25 y system prompt editable."
   - "Verificador determinista de citas: cada [n] se comprueba contra su fuente."
-  - "Tool calling real contra APIs OpenAI-compatible, también por protocolo de prompt."
+  - "Tool calling real, con búsqueda web y compilación de LaTeX a PDF."
   - "Cliente MCP propio por stdio con JSON-RPC 2.0 y permisos por categoría."
-  - "Render propio de markdown, bloques de código y fórmulas LaTeX offline."
+  - "Dictado y locución con motores de voz locales o remotos."
 ---
 
 ## Qué es
@@ -29,9 +30,9 @@ código básico y sugiere documentación según las necesidades del usuario y su
 base de conocimientos, **sin inventar información**. Si no hay una referencia que
 lo respalde, lo dice.
 
-Es una aplicación de escritorio (Compose Multiplatform) con tres módulos:
-`frontend/` (chat), `backend/` (RAG y bucle de herramientas) y `llm-api/`
-(fachada de LLM local o remota).
+Es una aplicación de escritorio (Compose Multiplatform) con cuatro módulos
+principales: `frontend/` (chat), `backend/` (RAG y bucle de herramientas),
+`llm-api/` (fachada de LLM local o remota) y `voice-api/` (dictado y locución).
 
 ## Qué aporta
 
@@ -43,7 +44,11 @@ Es una aplicación de escritorio (Compose Multiplatform) con tres módulos:
 - **Herramientas con permisos por categoría**, apagados por defecto y
   concedidos por chat: archivos, web, MCP y LaTeX.
 - **MCP de verdad por stdio**: cliente JSON-RPC 2.0 propio; sus herramientas
-  aparecen en el chat como `mcp__<servidor>__<herramienta>`.
+  aparecen en el chat como `mcp__<servidor>__<herramienta>`. Encuentra solo a
+  [FunshiEngineMCP](/proyectos/funshiengine-mcp/) si está instalado.
+- **Voz**: transcribe lo que se dicta y lee la respuesta en voz alta, con
+  motores locales (whisper.cpp, sherpa-onnx o la voz del sistema) o remotos
+  compatibles con OpenAI.
 
 ## La regla central
 

@@ -1,6 +1,6 @@
 ---
 titulo: FunshiEngineGL
-descripcion: "El motor y el editor de juegos en tiempo real resueltos sobre OpenGL 3.3 Core: interfaz completa, físicas, scripts, mods y exportación."
+descripcion: "El motor y el editor de juegos en tiempo real resueltos sobre OpenGL 3.3 Core: interfaz completa, físicas, scripts en cuatro lenguajes, mods y exportación a escritorio y Android."
 seccion: Proyectos
 proyecto: funshiengine-opengl
 orden: 2
@@ -15,6 +15,7 @@ en caliente.
 
 Es la implementación de referencia del contrato de render: el mismo motor que el
 [núcleo](/docs/proyectos/funshiengine-core/) define, resuelto aquí sobre OpenGL.
+La versión publicada es la **0.6.31**, con instaladores para Linux y Windows.
 
 ## El editor
 
@@ -30,17 +31,26 @@ Es la implementación de referencia del contrato de render: el mismo motor que e
   emulador de terminal VT propio.
 - **Explorador de archivos** con vigilancia de cambios externos (inotify en
   Linux, *polling* por fecha de modificación en el resto).
+- **Editor de texto y scripts** integrado.
+- **Simulador de teléfono** en la vista de escena y en Play: marco con
+  *notch*, zona segura y barra de gestos, orientación y puntero táctil.
+- **Seis idiomas**: español, inglés, portugués, ruso, alemán y japonés.
 
 ## Escenas y objetos
 
 - Jerarquía de entidades con árboles enlazados propios: `GameObject` con
   `Transform` y componentes.
-- Componentes: `Transform`, `Material`, `Light`, `Color`, `Model`, `SpriteRenderer`,
-  `Tilemap`, `Skybox`, `Grid`, `AudioSource`, `InterfaceComponent`, `RigidBody`
-  y cuatro tipos de colisionador.
+- Componentes de render (`Model`, `Material`, `SpriteRenderer`, `Skybox`,
+  `Light`, sombras), 2D (`Tilemap`, `Animador2D`), terreno, partículas, audio y
+  música, interfaz (`UIComponent` y la interfaz unificada `InterfazGrafica`),
+  `RigidBody` y colisionadores de cubo, esfera, malla, terreno y tilemap.
+- **Animación**: animación esquelética con *skinning* y animación de
+  `Transform`.
+- **Terreno** editable con pinceles y su propio colisionador.
+- **Serialización binaria** con la biblioteca
+  [FunshiEngineSceneSerialization](/docs/proyectos/funshiengine-sceneserialization/),
+  compartida con el servidor MCP.
 - **Prefabs** en formato `.prefab`, con biblioteca, caché y clonado profundo.
-- **Serialización binaria** en preorden, con la jerarquía completa, más un
-  manifiesto de assets en JSON que tiene precedencia sobre el binario.
 
 ## Render
 
@@ -56,16 +66,26 @@ Es la implementación de referencia del contrato de render: el mismo motor que e
 
 ## Scripts
 
-Contrato común `IScriptBehaviour` con dos backends:
+Contrato común `IScriptBehaviour` con cuatro backends:
 
 | Backend | Cómo funciona |
 |---|---|
 | C++ | Compila el `.cpp` a `.so`/`.dll` y lo carga con `dlopen` |
 | Java | Monta la JVM por JNI con `libjvm` y `javac` de la misma raíz de JDK |
+| Kotlin | Compila con `kotlinc` a bytecode y comparte la JVM del backend Java |
+| Rust | Compila a una biblioteca dinámica `cdylib` sobre la ABI C del motor |
 
-Los dos traen reflexión tipo `SerializeField`, recarga en caliente y manejo de
+Los cuatro traen reflexión tipo `SerializeField`, recarga en caliente y manejo de
 errores en el límite de ejecución: el primer fallo se conserva y se publica
 como `SCRIPT_CALLBACK_FAILED`.
+
+## Entrada y red
+
+- **Input Actions**: acciones digitales y de uno o dos ejes, con *bindings* de
+  teclado, ratón, gamepad y táctil, y plantillas listas (FPS, plataformas 2D,
+  vista cenital).
+- **Multijugador UDP** ligero: anfitrión autoritativo o cliente, con canales
+  fiables y no fiables, *heartbeat* y *timeout*, accesible desde los scripts.
 
 ## Mods
 
@@ -80,6 +100,10 @@ El exportador genera un proyecto CMake temporal, compila el runtime —sin códi
 de editor— y empaqueta el ejecutable junto con escenas, scripts y assets en una
 estructura simplificada. El punto de entrada del juego es
 `src/Runtime/main_juego.cpp`, sin `GUIManager`, sin `MenuGUI` y sin paneles.
+
+También exporta a **Android**: genera un proyecto Gradle con CMake y el NDK, y
+si el SDK, el NDK y Gradle están disponibles compila el APK o el AAB. En el
+teléfono el motor dibuja con OpenGL ES 3.0.
 
 ## Compilación y ejecución
 

@@ -13,16 +13,16 @@ stack:
   - Assimp
   - CMake
 repositorio: https://github.com/FunshiEngine/FunshiEngineOpenGL
-version: 0.5.6
+version: 0.6.31
 licencia: Apache-2.0
 color: '#e29a3c'
 orden: 2
 aspectos:
   - "Editor completo con jerarquía de escenas, inspector, gizmos y consola integrada."
-  - "Pipeline moderno único: VBO/VAO con shaders y batch de líneas en GPU."
-  - "Sombras con mapa de profundidad y consulta PCF."
-  - "Exportador de juegos standalone con runtime sin código de editor."
-  - "Mods nativos (.fmod) con API pública versionada y orden topológico."
+  - "Scripts en C++, Java, Rust y Kotlin con recarga en caliente."
+  - "Exportación a ejecutable de escritorio y a Android (OpenGL ES 3.0)."
+  - "Terreno, animación esquelética, partículas, Input Actions y red UDP."
+  - "Interfaz en seis idiomas e instaladores para Linux y Windows."
 ---
 
 ## Qué es
@@ -42,8 +42,11 @@ Es la implementación de referencia del contrato de render: el mismo motor que
   (VBO/VAO + shaders) y las líneas con un batch en GPU. No queda modo inmediato
   ni estado fijo.
 - Ciclo de vida completo de proyecto: crear, abrir, guardar, renombrar,
-  eliminar y **exportar** un juego standalone sin código de editor.
+  eliminar y **exportar** un juego standalone sin código de editor, para
+  escritorio o como proyecto Android.
 - Interfaz completa: dock, jerarquía de objetos, inspector por componente,
   explorador de archivos, terminal integrada y visor de vistas previas.
+- Scripts en C++, Java, Rust y Kotlin, con reflexión de campos y recarga en
+  caliente.
 - Sistema de mods: paquetes `.fmod` con manifiesto versionado, orden topológico
   de carga y una API pública (`ApiMod`) que solo crece.
