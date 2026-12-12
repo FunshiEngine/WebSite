@@ -1,0 +1,93 @@
+---
+titulo: FunshiEngineSceneSerialization
+descripcion: "La biblioteca que lee y escribe el formato de escena del motor sin runtime: índice, binarios por objeto, manifiesto de assets y prefabs."
+seccion: Proyectos
+proyecto: funshiengine-sceneserialization
+orden: 8
+---
+
+`FunshiEngineSceneSerialization` lee y escribe el **formato de escena** de
+FunshiEngine sin nada de runtime: sin OpenGL, física, audio ni carga de mallas.
+Sigue byte a byte lo que escribe el motor, así que una escena cargada y guardada
+con la biblioteca queda igual que si la hubiera guardado el editor.
+
+## Qué archivos entiende
+
+- El índice `Memory/Binarios/SceneBBDDObjetos.txt`.
+- Un binario por objeto en `Memory/Binarios/Scene/ObjectN<id>.db`.
+- El manifiesto `Memory/Binarios/SceneSceneAssets.json`, con rutas relativas a
+  la raíz de assets.
+- Los `.prefab`.
+- La marca `Memory/.editor_dirty`, que indica que el editor tiene cambios sin
+  guardar.
+
+## Componentes
+
+Lee y escribe 12 componentes: `Transform`, `Color`, `Model`, `Material`,
+`SpriteRenderer`, `CameraComponent`, `Light`, `AudioSource`, `RigidBody`,
+`CubeCollider`, `EsfereCollider` y `Script` (con sus campos `SerializeField`).
+
+Los demás componentes del motor se conservan como un bloque de bytes sin tocar,
+y un objeto que no se puede leer queda en el árbol con su error y sus bytes
+originales. Cargar y guardar una escena **nunca pierde datos**.
+
+## Uso
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(funshi_escena
+    GIT_REPOSITORY https://github.com/FunshiEngine/funshienginesceneserialization.git
+    GIT_TAG v0.0.01)
+FetchContent_MakeAvailable(funshi_escena)
+target_link_libraries(mi_programa PRIVATE funshi::escena)
+```
+
+```cpp
+#include "funshi/escena/Escena.h"
+using namespace funshi::escena;
+
+const RutasEscena rutas = RutasEscena::desdeMemoria("MiJuego/Memory");
+OpcionesEscena opciones;
+opciones.raizAssets = "MiJuego/srcDemo";  // la raíz de assets del proyecto
+
+Resultado<Escena> cargada = Escena::cargar(rutas, opciones);
+Escena escena = cargada->vacia() ? Escena::nueva(opciones) : std::move(*cargada);
+
+Resultado<NodoEscena*> casa = escena.crear("Casa");
+if (casa.ok()) {
+    Light luz;
+    luz.tipo = Light::Puntual;
+    (*casa)->objeto.agregar(luz);
+}
+Estado guardado = escena.guardar(rutas);
+```
+
+Hay que pasar siempre la raíz de assets del proyecto: el motor guarda las rutas
+relativas a ella y la biblioteca las devuelve absolutas al cargar.
+
+`funshi/escena/Json.h` convierte objetos y componentes a JSON y aplica cambios
+desde JSON, con las mismas claves que
+[FunshiEngineCLI](/docs/proyectos/funshiengine-cli/).
+
+## Quién la usa
+
+[FunshiEngineGL](/docs/proyectos/funshiengine-opengl/) para sus escenas y
+[FunshiEngineMCP](/docs/proyectos/funshiengine-mcp/) para sus herramientas
+`scene_*`.
+
+## Pruebas
+
+```bash
+cmake -B build -DFUNSHI_ESCENA_ASAN=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+La CI corre las pruebas en Linux con ASan y UBSan y en Windows con MSVC. Un
+tercer trabajo compila el motor, genera escenas reales y comprueba que la
+biblioteca las lee sin avisos y las reescribe con los mismos bytes.
+
+## Repositorio
+
+[github.com/FunshiEngine/FunshiEngineSceneSerialization](https://github.com/FunshiEngine/FunshiEngineSceneSerialization) ·
+Licencia Apache 2.0.

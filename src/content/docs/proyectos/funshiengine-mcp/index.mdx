@@ -1,0 +1,110 @@
+---
+titulo: FunshiEngineMCP
+descripcion: "El servidor Model Context Protocol del motor: 26 herramientas para que un asistente trabaje con proyectos, archivos, diagnósticos, assets y escenas sin abrir el editor."
+seccion: Proyectos
+proyecto: funshiengine-mcp
+orden: 9
+---
+
+`FunshiEngineMCP` es el servidor
+[Model Context Protocol](https://modelcontextprotocol.io) del ecosistema. Le da a
+un asistente —Claude, ChatGPT, [FunshiEngineAI](/docs/proyectos/funshiengine-ai/)
+o cualquier cliente MCP— acceso a los proyectos del motor sin abrir el editor.
+
+Es una **alternativa** a la [CLI](/docs/proyectos/funshiengine-cli/), no un
+envoltorio: no lanza la CLI ni el motor. Enlaza el mismo código headless del
+motor, [FunshiEngineAssets](/docs/proyectos/funshiengine-assets/) y
+[FunshiEngineSceneSerialization](/docs/proyectos/funshiengine-sceneserialization/),
+así que encuentra los proyectos exactamente donde los busca el editor.
+
+## Herramientas
+
+Son 26, de granularidad media, con nombres `grupo_accion`:
+
+| Grupo | Herramientas |
+|---|---|
+| Ecosistema y proyectos | `ecosystem_info`, `project_list`, `project_info`, `project_create`, `project_import` |
+| Archivos | `file_list`, `file_read`, `file_write`, `file_edit`, `file_delete` |
+| Diagnósticos | `diagnostics_read`, `diagnostics_clear` |
+| Assets | `asset_image_create`, `asset_texture_create`, `asset_sound_create`, `asset_music_create`, `asset_mesh_create`, `asset_info` |
+| Escena | `scene_read`, `scene_object_get`, `scene_create`, `scene_object_create`, `scene_object_update`, `scene_object_delete`, `scene_component_set`, `scene_component_remove` |
+
+Cada herramienta tiene un esquema de entrada cerrado y un esquema de salida con
+resultado estructurado. Los errores que el modelo puede corregir vuelven con un
+mensaje que dice cómo arreglarlos; por ejemplo, los nombres de proyecto
+disponibles.
+
+Lo que necesita el motor corriendo —simulación, render, scripts, tilemaps,
+interfaz, Android y exportación— sigue siendo de la CLI.
+
+### Recursos y prompts
+
+Los proyectos, su configuración, sus diagnósticos, su escena y sus archivos
+también se leen como recursos `funshi://`. Hay dos prompts: `crear_juego` y
+`revisar_errores`.
+
+## Seguridad
+
+- Ninguna ruta sale de la carpeta del proyecto: se rechazan `..`, rutas
+  absolutas y enlaces que escapan.
+- `file_delete` y `scene_object_delete` mueven a la papelera del proyecto, en el
+  mismo formato que la CLI.
+- Las herramientas de escena no escriben si el editor tiene cambios sin guardar.
+- Por HTTP escucha en `127.0.0.1`, valida `Origin` y puede exigir un token.
+- `--read-only` deja solo las herramientas que no escriben.
+
+## Conectarlo
+
+```bash
+FunshiMCP --register                              # para que FunshiEngineAI lo encuentre solo
+claude mcp add funshi-engine -- /ruta/a/FunshiMCP # en Claude Code
+```
+
+En Claude Desktop, en `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "funshi-engine": { "command": "/ruta/a/FunshiMCP", "args": [] }
+  }
+}
+```
+
+Para clientes que no lanzan procesos hay un único endpoint HTTP:
+
+```bash
+FunshiMCP --http --port 8765
+# endpoint: http://127.0.0.1:8765/mcp
+```
+
+## Cuentas y acceso por internet
+
+Con `--oauth`, FunshiMCP trae su propio servidor OAuth 2.1 para que clientes como
+Claude o ChatGPT lo usen por internet. Cada persona entra con su correo y su
+clave: quien corre el servidor la invita desde la terminal, y puede darle una
+cuenta de solo lectura.
+
+```bash
+FunshiMCP --agregar-usuario ana@ejemplo.com
+FunshiMCP --agregar-lector beto@ejemplo.com
+FunshiMCP --listar-usuarios
+```
+
+Las claves se guardan con Argon2id y las cuentas, cifradas con
+XChaCha20-Poly1305. Sin `--oauth`, el servidor rechaza todo lo que llegue a
+través de un proxy o un túnel.
+
+## Compilar
+
+Hace falta CMake 3.16 o superior, un compilador C++17 y `git`: CMake descarga el
+motor, Assets y la biblioteca de escenas en versiones fijas.
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+## Repositorio
+
+[github.com/FunshiEngine/FunshiEngineMCP](https://github.com/FunshiEngine/FunshiEngineMCP) ·
+Licencia Apache 2.0.

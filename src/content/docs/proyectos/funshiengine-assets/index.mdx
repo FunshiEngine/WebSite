@@ -1,0 +1,78 @@
+---
+titulo: FunshiEngineAssets
+descripcion: "La biblioteca de generación e inspección de assets: imágenes, pixel art, texturas, mallas, terrenos, sonido y música, sin depender del motor."
+seccion: Proyectos
+proyecto: funshiengine-assets
+orden: 7
+---
+
+`FunshiEngineAssets` centraliza la **generación e inspección de recursos** del
+ecosistema. Es una biblioteca estática de C++17 y un ejecutable,
+`FunshiAssets`, que habla el mismo contrato JSON que la
+[CLI del motor](/docs/proyectos/funshiengine-cli/).
+
+## Por qué vive aparte
+
+Los generadores no necesitan una ventana ni una GPU. Separarlos del motor
+permite que los usen la CLI, el editor y el
+[servidor MCP](/docs/proyectos/funshiengine-mcp/) sin arrastrar OpenGL, GLFW,
+ImGui, Assimp ni Bullet. Sus dependencias mínimas (`miniz`, `stb_image` y
+`nlohmann/json`) vienen en `extern/`.
+
+## Qué genera
+
+| Área | Comandos | Qué hace |
+|---|---|---|
+| Imágenes | `image.create`, `image.info`, `sprite.slice`, `tileset.validate` | PNG con formas, inspección, corte de hojas de sprites y validación de tilesets Tiled |
+| Pixel art | `pixel.render`, `pixel.quantize`, `pixel.palette`, `pixel.tileset` | Lienzo indexado por paleta, cuantización, extracción Median-Cut y 16 variantes autotile |
+| Texturas | `texture.create`, `material.create`, `skybox.create` | Texturas procedurales, paquetes PBR y las seis caras de un Skybox |
+| Mallas | `mesh.create` | Modelos `.obj` paramétricos |
+| Sonido | `sound.create`, `sound.info`, `music.create` | Efectos WAV y música multipista |
+| Terreno | `terrain.generate`, `terrain.info`, `terrain.resize` | Terrenos `.ftern` con erosión térmica e hidráulica |
+
+En la CLI del motor los mismos generadores aparecen como comandos `asset.*`.
+
+## Uso
+
+```bash
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j$(nproc)
+
+./build/FunshiAssets help
+echo '{"command":"mesh.create","args":{"output":"/tmp/caja.obj","primitive":"box","size":[2,1,2],"overwrite":true}}' \
+  | ./build/FunshiAssets --request
+```
+
+`--register` lo anota en el registro del ecosistema y `--serve-jsonl` abre una
+sesión persistente con una solicitud por línea.
+
+Desde otro proyecto de CMake:
+
+```cmake
+add_subdirectory(extern/FunshiEngineAssets EXCLUDE_FROM_ALL)
+target_link_libraries(mi_target PRIVATE FunshiEngine::Assets)
+```
+
+Si el proyecto padre ya define `funshi_miniz` o `funshi_engine`, la biblioteca
+los reutiliza para no duplicar símbolos.
+
+## El puente con la IA
+
+Con `-DFUNSHI_ASSETS_ENABLE_AI=ON`, los pedidos de sprites con IA viajan por
+JSONL a [FunshiEngineAI](/docs/proyectos/funshiengine-ai/) en modo
+`--asset-worker`, que se encuentra por el registro del ecosistema.
+
+## Pruebas
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+La CI corre las pruebas en Linux y en Windows, con el puente de IA apagado y
+encendido, y además compila FunshiEngineMCP contra el código para detectar
+cambios que rompan a un consumidor.
+
+## Repositorio
+
+[github.com/FunshiEngine/FunshiEngineAssets](https://github.com/FunshiEngine/FunshiEngineAssets) ·
+Licencia Apache 2.0.
