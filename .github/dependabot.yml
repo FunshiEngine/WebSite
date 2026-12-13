@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Paquetes de npm de la web.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # @astrojs/check todavía pide TypeScript 5.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+    groups:
+      # Astro y sus integraciones suben juntos (una versión mayor de Astro
+      # necesita las integraciones de esa misma versión).
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      menores:
+        update-types: [minor, patch]
+  # Acciones de los workflows. Van todas juntas en un solo PR para que
+  # upload-artifact y download-artifact suban siempre a la misma versión.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      acciones:
+        patterns: ["*"]
