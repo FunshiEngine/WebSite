@@ -1,7 +1,7 @@
 ---
 clave: funshiengine-workshopweb
 nombre: FunshiEngineWorkshopWeb
-lema: El sitio del Workshop, donde la comunidad comparte mods y contenido
+lema: El sitio del Workshop, para compartir mods y contenido de la comunidad
 rol: Sitio
 estado: experimental
 stack:
