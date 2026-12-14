@@ -10,7 +10,7 @@ stack:
   - nlohmann/json
   - FTXUI
 repositorio: https://github.com/FunshiEngine/FunshiEngineCLI
-version: 0.6.1
+version: 0.6.2
 licencia: Apache-2.0
 color: '#6fbf9b'
 orden: 4
