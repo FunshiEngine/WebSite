@@ -1,0 +1,45 @@
+---
+titulo: Funshi Hub
+descripcion: "El launcher del ecosistema: instala, elige y actualiza versiones del motor y de sus apps desde las releases de GitHub."
+seccion: Proyectos
+proyecto: funshiengine-hub
+orden: 10
+---
+
+`Funshi Hub` es el **launcher y administrador de versiones** de FunshiEngine.
+Instala, elige y edita versiones del [motor](/docs/proyectos/funshiengine-opengl/)
+junto con sus apps —[FunshiEngineAI](/docs/proyectos/funshiengine-ai/),
+[FunshiEngineMCP](/docs/proyectos/funshiengine-mcp/),
+[FunshiEngineCLI](/docs/proyectos/funshiengine-cli/) y
+[FunshiEngineAssets](/docs/proyectos/funshiengine-assets/)— y los descarga de
+sus releases de GitHub.
+
+## Secciones
+
+| Sección | Qué hay |
+|---|---|
+| Main | La versión elegida, sus dependencias y el botón para abrir el motor |
+| Learn | Guías y documentación |
+| Web | Novedades de FunshiEngine |
+| Installs | Instalar, elegir y editar versiones del motor y sus apps |
+| Workshop | Mods y contenido para el motor |
+| Community | La comunidad de FunshiEngine |
+
+## Versiones separadas
+
+Cada versión instalada tiene su propia carpeta de datos, y los proyectos se
+pueden pasar de una versión a otra. El motor también se abre sin pasar por el
+Hub, con el ejecutable `FunshiEngine`, que arranca la versión elegida en el Hub.
+
+## Cómo está hecho
+
+- **Aplicación**: Kotlin con Compose Desktop y Material 3, sobre Java 21. Se
+  empaqueta como `.msi` para Windows y `.deb` para Linux.
+- **Núcleo**: un módulo Kotlin aparte, con kotlinx.serialization y corrutinas,
+  que se prueba sin interfaz.
+- **Lanzador**: el ejecutable `FunshiEngine`, en C++17 con CMake.
+
+## Repositorio
+
+[github.com/FunshiEngine/FunshiEngineHub](https://github.com/FunshiEngine/FunshiEngineHub) ·
+Licencia Apache 2.0.

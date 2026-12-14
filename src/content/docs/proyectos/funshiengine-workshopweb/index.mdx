@@ -1,0 +1,40 @@
+---
+titulo: FunshiEngineWorkshopWeb
+descripcion: "El sitio del Workshop: catálogo, cuentas, publicaciones y moderación de mods y contenido, en el navegador."
+seccion: Proyectos
+proyecto: funshiengine-workshopweb
+orden: 11
+---
+
+`FunshiEngineWorkshopWeb` es el **sitio del Workshop** de FunshiEngine: el
+catálogo, las cuentas, las publicaciones y la moderación de mods y contenido,
+en el navegador.
+
+No guarda datos propios ni tiene claves de la base o del almacenamiento: todo se
+lo pide a la API del Workshop.
+
+## Cómo funciona
+
+- **Sitio**: Astro con servidor Node.
+- **Sesión**: cookies HttpOnly con los tokens que da la API.
+- **Archivos**: el navegador sube el `.fmod` o el `.zip` directo al
+  almacenamiento con la URL firmada que da la API, y las descargas son URLs
+  firmadas que duran minutos.
+
+## Desarrollo
+
+Necesita Node 22 y la API del Workshop corriendo en local.
+
+```bash
+npm install
+cp .env.ejemplo .env
+npm run dev               # http://localhost:4321
+npm run verificar:todo    # tipos, pruebas y compilación
+```
+
+En producción va detrás de HTTPS, en su propio dominio, separado de la API.
+
+## Repositorio
+
+[github.com/FunshiEngine/FunshiEngineWorkshopWeb](https://github.com/FunshiEngine/FunshiEngineWorkshopWeb).
+El repositorio todavía no publica un archivo de licencia.
