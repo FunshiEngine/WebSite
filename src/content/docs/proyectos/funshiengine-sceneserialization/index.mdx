@@ -23,9 +23,15 @@ con la biblioteca queda igual que si la hubiera guardado el editor.
 
 ## Componentes
 
-Lee y escribe 12 componentes: `Transform`, `Color`, `Model`, `Material`,
+Lee y escribe 19 componentes: `Transform`, `Color`, `Model`, `Material`,
 `SpriteRenderer`, `CameraComponent`, `Light`, `AudioSource`, `RigidBody`,
-`CubeCollider`, `EsfereCollider` y `Script` (con sus campos `SerializeField`).
+`CubeCollider`, `EsfereCollider`, `Script` (con sus campos `SerializeField`),
+`PropiedadesEscena` y los del Canvas: `Canvas`, `RectTransformUI`, `ImagenUI`,
+`PanelUI`, `TextoUI` y `BotonUI`.
+
+`PropiedadesEscena` va solo en la raíz de la escena, como su último componente.
+Los elementos de un Canvas son objetos hijos del objeto que tiene el componente
+`Canvas`, y cada uno lleva un `RectTransformUI` y un componente visual.
 
 Los demás componentes del motor se conservan como un bloque de bytes sin tocar,
 y un objeto que no se puede leer queda en el árbol con su error y sus bytes
@@ -37,7 +43,7 @@ originales. Cargar y guardar una escena **nunca pierde datos**.
 include(FetchContent)
 FetchContent_Declare(funshi_escena
     GIT_REPOSITORY https://github.com/FunshiEngine/funshienginesceneserialization.git
-    GIT_TAG v0.0.01)
+    GIT_TAG v0.0.02)
 FetchContent_MakeAvailable(funshi_escena)
 target_link_libraries(mi_programa PRIVATE funshi::escena)
 ```
@@ -64,6 +70,15 @@ Estado guardado = escena.guardar(rutas);
 
 Hay que pasar siempre la raíz de assets del proyecto: el motor guarda las rutas
 relativas a ella y la biblioteca las devuelve absolutas al cargar.
+
+## Varias escenas
+
+Un proyecto puede tener varias escenas. `funshi/escena/Escenas.h` lee y escribe
+el índice `Memory/Escenas.json`, el mismo que usa el editor: cada escena tiene
+un id fijo, un nombre único y el prefijo de sus archivos. Sin índice, el
+proyecto tiene una sola escena en `Binarios/Scene`.
+
+## JSON
 
 `funshi/escena/Json.h` convierte objetos y componentes a JSON y aplica cambios
 desde JSON, con las mismas claves que
