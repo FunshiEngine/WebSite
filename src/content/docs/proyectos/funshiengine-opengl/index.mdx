@@ -15,7 +15,7 @@ en caliente.
 
 Es la implementación de referencia del contrato de render: el mismo motor que el
 [núcleo](/docs/proyectos/funshiengine-core/) define, resuelto aquí sobre OpenGL.
-La versión publicada es la **0.6.31**, con instaladores para Linux y Windows.
+La versión publicada es la **0.6.32**, con instaladores para Linux y Windows.
 
 ## El editor
 
@@ -27,8 +27,9 @@ La versión publicada es la **0.6.31**, con instaladores para Linux y Windows.
   desde un script.
 - **Gizmos** con ImGuizmo: mover, rotar y escalar con historial de comandos, con
   congelación de hijos durante el arrastre.
-- **Consola integrada**: ConPTY en Windows, pseudo-terminal en POSIX, con un
-  emulador de terminal VT propio.
+- **Consola integrada** con registro y terminal: filtros por nivel, buscador y
+  mensajes agrupados en el registro; ConPTY en Windows y pseudo-terminal en
+  POSIX, con un emulador de terminal VT propio, en la terminal.
 - **Explorador de archivos** con vigilancia de cambios externos (inotify en
   Linux, *polling* por fecha de modificación en el resto).
 - **Editor de texto y scripts** integrado.
@@ -42,7 +43,7 @@ La versión publicada es la **0.6.31**, con instaladores para Linux y Windows.
   `Transform` y componentes.
 - Componentes de render (`Model`, `Material`, `SpriteRenderer`, `Skybox`,
   `Light`, sombras), 2D (`Tilemap`, `Animador2D`), terreno, partículas, audio y
-  música, interfaz (`UIComponent` y la interfaz unificada `InterfazGrafica`),
+  música, interfaz (`Canvas` y sus elementos, y la interfaz web),
   `RigidBody` y colisionadores de cubo, esfera, malla, terreno y tilemap.
 - **Animación**: animación esquelética con *skinning* y animación de
   `Transform`.
@@ -51,6 +52,28 @@ La versión publicada es la **0.6.31**, con instaladores para Linux y Windows.
   [FunshiEngineSceneSerialization](/docs/proyectos/funshiengine-sceneserialization/),
   compartida con el servidor MCP.
 - **Prefabs** en formato `.prefab`, con biblioteca, caché y clonado profundo.
+- **Varias escenas por proyecto**: se crean, duplican, renombran y borran desde
+  el editor, que también recarga la lista si cambia desde fuera. El juego
+  exportado lleva todas y arranca por la escena marcada como inicial.
+- **Propiedades de la escena** en el objeto raíz: luz ambiente, niebla,
+  gravedad y fondo 2D, editables desde el inspector y desde los scripts.
+
+## Interfaz de juego (Canvas)
+
+Paneles, imágenes, textos y botones que dibuja el propio motor, sin navegador
+de por medio. Se crean desde el menú **Interfaz** de la jerarquía o de la vista
+de escena, y cada elemento es un objeto con un `RectTransformUI` que lo coloca y
+lo escala por anclas.
+
+El Canvas tiene tres modos:
+
+- **Pantalla**: encima de la ventana del juego.
+- **Cámara**: en un plano delante de una cámara, a la distancia elegida.
+- **Mundo**: como un cartel dentro de la escena, que se mueve y gira con su
+  `Transform`.
+
+La interfaz web (una página `.html` dentro del juego) sigue disponible, y una
+escena puede tener las dos.
 
 ## Render
 
@@ -79,6 +102,15 @@ Los cuatro traen reflexión tipo `SerializeField`, recarga en caliente y manejo 
 errores en el límite de ejecución: el primer fallo se conserva y se publica
 como `SCRIPT_CALLBACK_FAILED`.
 
+Los scripts tienen además APIs para:
+
+- **Tareas en segundo plano**: un cálculo largo corre en otro hilo y el
+  resultado vuelve al hilo principal, sin trabar el juego.
+- **Partidas en red**: abrir o unirse a una partida y mandar mensajes con
+  tipo por canales no confiables, confiables o en orden.
+- **Escenas**: cambiar de escena durante el juego y guardar datos de la partida
+  que pasan de una escena a la siguiente.
+
 ## Entrada y red
 
 - **Input Actions**: acciones digitales y de uno o dos ejes, con *bindings* de
@@ -86,6 +118,7 @@ como `SCRIPT_CALLBACK_FAILED`.
   vista cenital).
 - **Multijugador UDP** ligero: anfitrión autoritativo o cliente, con canales
   fiables y no fiables, *heartbeat* y *timeout*, accesible desde los scripts.
+  La partida sigue al cambiar de escena y durante la pausa.
 
 ## Mods
 

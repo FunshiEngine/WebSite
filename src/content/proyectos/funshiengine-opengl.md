@@ -13,15 +13,16 @@ stack:
   - Assimp
   - CMake
 repositorio: https://github.com/FunshiEngine/FunshiEngineOpenGL
-version: 0.6.31
+version: 0.6.32
 licencia: Apache-2.0
 color: '#e29a3c'
 orden: 2
 aspectos:
-  - "Editor completo con jerarquía de escenas, inspector, gizmos y consola integrada."
-  - "Scripts en C++, Java, Rust y Kotlin con recarga en caliente."
-  - "Exportación a ejecutable de escritorio y a Android (OpenGL ES 3.0)."
-  - "Terreno, animación esquelética, partículas, Input Actions y red UDP."
+  - "Editor completo con jerarquía, inspector, gizmos, consola con filtros y varias escenas por proyecto."
+  - "Scripts en C++, Java, Rust y Kotlin con recarga en caliente, tareas en segundo plano, red y cambio de escena."
+  - "Interfaz de juego nativa con Canvas en pantalla, delante de una cámara o dentro del mundo."
+  - "Exportación a ejecutable de escritorio y a Android (OpenGL ES 3.0), con todas las escenas del proyecto."
+  - "Terreno, animación esquelética, partículas, Input Actions y multijugador UDP."
   - "Interfaz en seis idiomas e instaladores para Linux y Windows."
 ---
 
@@ -44,9 +45,15 @@ Es la implementación de referencia del contrato de render: el mismo motor que
 - Ciclo de vida completo de proyecto: crear, abrir, guardar, renombrar,
   eliminar y **exportar** un juego standalone sin código de editor, para
   escritorio o como proyecto Android.
+- **Varias escenas por proyecto**: se crean, duplican y renombran desde el
+  editor, los scripts cambian de escena durante el juego y la exportación las
+  lleva todas.
+- **Interfaz de juego nativa** con `Canvas`: paneles, imágenes, textos y
+  botones que dibuja el motor, encima de la ventana, delante de una cámara o
+  como un cartel dentro de la escena.
 - Interfaz completa: dock, jerarquía de objetos, inspector por componente,
   explorador de archivos, terminal integrada y visor de vistas previas.
 - Scripts en C++, Java, Rust y Kotlin, con reflexión de campos y recarga en
-  caliente.
+  caliente, y APIs para tareas en segundo plano, partidas en red y escenas.
 - Sistema de mods: paquetes `.fmod` con manifiesto versionado, orden topológico
   de carga y una API pública (`ApiMod`) que solo crece.
